@@ -156,3 +156,31 @@ docker compose down
 
 This project is licensed under the MIT License.
 
+
+## Optional Back Market trade-in quotes
+
+Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new)
+under the account that owns the quote repository. Select only that repository
+and grant **Contents** read-only access. Put both settings in the tracker's
+local `.env` file and keep the token out of Git.
+
+```dotenv
+BACKMARKET_REPO=owner/repository
+BACKMARKET_GITHUB_TOKEN=replace_with_your_token
+```
+
+Restart Python or run `docker compose up -d --build --force-recreate macbook-tracker`
+from the checkout containing this change. Without both settings the tracker
+continues with MusicMagpie alone.
+
+The tracker reads `quotes/backmarket.json` from `codex/quote-data` on the first
+eligible listing and refreshes on demand after one hour. Failed refreshes keep
+the in-memory cache and retry after five minutes. Quotes have no age cutoff.
+Check the UTC capture date beside each estimate. The difference is the quote
+minus the listing price or current bid, before shipping and fees.
+
+Both channels show the latest captured GBP quote for each available condition
+when model, chip, year, screen class, memory and storage match. The year may
+be inferred from the model and chip. GPU, keyboard and battery assumptions
+come from the quote and are not verified against the listing. Only MusicMagpie
+Poor profit triggers the fixed-price everyone mention.
