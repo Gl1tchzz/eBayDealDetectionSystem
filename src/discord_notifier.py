@@ -4,6 +4,7 @@ Sends matching MacBook listings to Discord.
 
 import requests
 
+from src.backmarket import BackMarket
 from src.musicmagpie_macbook import get_musicmagpie_price
 
 
@@ -13,6 +14,7 @@ class DiscordNotifier:
     """
 
     def __init__(self, webhook_url, auction_webhook_url):
+        self.backmarket = BackMarket()
         self.webhook_url = webhook_url
         self.auction_webhook_url = auction_webhook_url
 
@@ -110,8 +112,13 @@ class DiscordNotifier:
                 mm_prices=mm_prices,
             )
         else:
-            description += "\n\n_Resell price unavailable for this model_"
             poor_is_profitable = False
+
+        backmarket = self.backmarket.section(listing)
+        if backmarket:
+            description += backmarket
+        elif not mm_prices:
+            description += "\n\n_Resell price unavailable for this model_"
 
         return description, poor_is_profitable
 
