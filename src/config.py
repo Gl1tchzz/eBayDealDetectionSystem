@@ -196,7 +196,11 @@ class Config:
             "Poster",
             "Cooling",
             "Crew",
-            "Clamp"
+            "Clamp",
+            "Battery",
+            "FC",
+            "Tribes of Midgard"
+
         ]
 
         self.search_categories = [
